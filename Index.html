@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080a" />
+  <title>MDAR DIGITALE — Chwazi yon sèvis</title>
+  <style>
+    :root {
+      --bg: #07080a;
+      --surface: #111317;
+      --surface-2: #181b21;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --green: #22c55e;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 96px;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #05080f;
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 5px;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .talk-btn {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      font-size: 0.84rem;
+      color: #d1d5db;
+      padding: 2px 2px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: -1px;
+    }
+
+    .section-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-label {
+      display: inline-block;
+      background: var(--surface);
+      color: #d1d5db;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .service-card.selected {
+      border-color: var(--green);
+    }
+
+    .service-banner {
+      height: 190px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      display: none;
+      z-index: 2;
+    }
+
+    .banner-meru {
+      background: #f3f4f6;
+      color: #090a0d;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meru-card-visual {
+      width: 220px;
+      height: 122px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      color: #f8fafc;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 1;
+    }
+
+    .meru-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .meru-wordmark {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .meru-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .banner-binance {
+      background: #050608;
+      gap: 12px;
+    }
+
+    .binance-diamond {
+      width: 34px;
+      height: 34px;
+      background: #f3ba2f;
+      transform: rotate(45deg);
+      border-radius: 5px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .binance-text {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #f3ba2f;
+      z-index: 1;
+    }
+
+    .banner-netflix {
+      background: linear-gradient(90deg, #450a0a 0%, #7f1d1d 50%, #171717 100%);
+    }
+
+    .netflix-logo {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #e50914;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+      z-index: 1;
+    }
+
+    .banner-usdt {
+      background: radial-gradient(circle at center, #14532d 0%, #052e16 55%, #050806 100%);
+    }
+
+    .usdt-coin {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #26a17b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 900;
+      box-shadow: 0 0 36px rgba(38, 161, 123, 0.55);
+      z-index: 1;
+    }
+
+    .banner-starlink {
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 60%, #1d4ed8 100%);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .starlink-wordmark {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #ffffff;
+      z-index: 1;
+    }
+
+    .starlink-sub {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .service-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .service-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .service-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .service-link {
+      margin-top: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .box-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .req-hint {
+      background: var(--surface-2);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .starlink-plans-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .starlink-plans-box.active {
+      display: flex;
+    }
+
+    .plans-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .plan-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .plan-btn.active {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .plan-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-price {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green);
+    }
+
+    .calc-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.92rem;
+    }
+
+    .calc-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calc-total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--green);
+    }
+
+    .btn-action {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
