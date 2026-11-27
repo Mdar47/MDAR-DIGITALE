@@ -3,823 +3,1278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MDAR Digitale | Rechaj Kat Meru an Ayiti - Natcash & Moncash (Recharge Meru)</title>
-  <meta name="description" content="Fè rechaj kat Meru ou fasil e rapid an Ayiti avèk MDAR Digitale. Peye pa Natcash oswa Moncash, livrezon nan 10 a 30 minit. Recharge Meru Haiti, rechaj meru." />
-  <meta name="keywords" content="rechaj meru, rechaj kat meru, recharge meru, recharge meru haiti, meru natcash, meru moncash, mdar digitale, recarga meru" />
-  <meta name="robots" content="index, follow" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="MDAR Digitale | Rechaj Kat Meru (Natcash & Moncash)" />
-  <meta property="og:description" content="Rechaj kat Meru rapid pa Natcash ak Moncash an Ayiti. Livrezon 10 a 30 minit." />
-  <meta property="og:type" content="website" />
-
-  <!-- hreflang -->
-  <link rel="alternate" hreflang="ht" href="#ht" />
-  <link rel="alternate" hreflang="fr" href="#fr" />
-  <link rel="alternate" hreflang="en" href="#en" />
-  <link rel="alternate" hreflang="es" href="#es" />
-  <link rel="alternate" hreflang="x-default" href="#ht" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              900: '#070d1a',
-              800: '#0d172a',
-              700: '#152238',
-            },
-            emerald: {
-              450: '#10b981',
-            }
-          }
-        }
-      }
+  <meta name="theme-color" content="#07080a" />
+  <title>MDAR DIGITALE — Chwazi yon sèvis</title>
+  <style>
+    :root {
+      --bg: #07080a;
+      --surface: #111317;
+      --surface-2: #181b21;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.12);
+      --green: #22c55e;
+      --whatsapp: #25d366;
     }
-  </script>
 
-  <!-- Schema.org JSON-LD for SEO -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FinancialService",
-    "name": "MDAR Digitale",
-    "description": "Sèvis rechaj kat Meru rapid an Ayiti pa Natcash ak Moncash. Livrezon 10 a 30 minit.",
-    "telephone": "+509-3215-0976",
-    "areaServed": "HT",
-    "currenciesAccepted": "HTG, USD",
-    "paymentAccepted": "Natcash, Moncash"
-  }
-  </script>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 96px;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .top-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #05080f;
+      font-weight: 900;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 5px;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .talk-btn {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      font-size: 0.84rem;
+      color: #d1d5db;
+      padding: 2px 2px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stars {
+      color: #f59e0b;
+      letter-spacing: -1px;
+    }
+
+    .section-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-label {
+      display: inline-block;
+      background: var(--surface);
+      color: #d1d5db;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .service-card.selected {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+
+    .service-photo-btn {
+      display: block;
+      width: 100%;
+      height: 196px;
+      padding: 0;
+      border: none;
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .service-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .service-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .service-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .service-link {
+      margin-top: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .box-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .req-hint {
+      background: var(--surface-2);
+      border-left: 3px solid var(--green);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+    }
+
+    .starlink-plans-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .starlink-plans-box.active {
+      display: flex;
+    }
+
+    .plans-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .plan-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .plan-btn.active {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .plan-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .plan-price {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green);
+    }
+
+    .calc-summary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.92rem;
+    }
+
+    .calc-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calc-total {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--green);
+    }
+
+    .btn-action {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #facc15;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .status-text {
+      font-size: 0.88rem;
+      color: #86efac;
+      min-height: 18px;
+    }
+
+    .admin-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .admin-drawer.open {
+      display: flex;
+    }
+
+    .log-entry {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      z-index: 40;
+    }
+  </style>
 </head>
-<body class="bg-navy-900 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-navy-800/95 backdrop-blur border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-amber-400 flex items-center justify-center text-navy-900 font-extrabold text-lg shadow-lg">
-          M
+<body>
+  <div class="app">
+    <header class="top-header">
+      <div class="brand-lang-row">
+        <div class="brand-box">
+          <div class="brand-logo-mark">
+            <img id="customLogoImg" alt="Logo MDAR DIGITALE" />
+            <span id="defaultLogoText">MD</span>
+          </div>
+          <span class="brand-title">MDAR DIGITALE</span>
         </div>
-        <div>
-          <span class="font-bold text-lg tracking-tight text-white block leading-none">MDAR Digitale</span>
-          <span id="headerTagline" class="text-xs text-emerald-400 block mt-1">Rechaj Kat Meru • Natcash & Moncash</span>
+        <div class="lang-bar">
+          <button type="button" class="lang-btn active" data-lang="ht">HT</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
         </div>
       </div>
 
-      <!-- Language Switcher -->
-      <div class="flex items-center gap-1 bg-navy-900 p-1 rounded-xl border border-slate-700/80" role="group" aria-label="Language Switcher">
-        <button type="button" data-lang="ht" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🇭🇹 HT</button>
-        <button type="button" data-lang="fr" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🇫🇷 FR</button>
-        <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🇺🇸 EN</button>
-        <button type="button" data-lang="es" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">🇪🇸 ES</button>
-      </div>
-    </div>
-  </header>
+      <a class="talk-btn" href="https://wa.me/50932150976" target="_blank" rel="noopener noreferrer">
+        <span id="t-talk">Pale ak nou</span>
+      </a>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-10">
+      <div class="trust-grid">
+        <div class="trust-item">⚡ <span id="t-fast">Trete an kèk minit</span></div>
+        <div class="trust-item">🔒 <span id="t-paybadge">Peman Natcash Ajan</span></div>
+        <div class="trust-item">👤 <span id="t-noacc">Pa bezwen kont</span></div>
+        <div class="trust-item"><span class="stars">★★★★★</span> <span>5.0/5 · 22 avi</span></div>
+      </div>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="text-center space-y-4 max-w-2xl mx-auto">
-      <div id="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-        ⚡ Livrezon rapid : 10 a 30 minit apre peman an konfime
-      </div>
-      <h1 id="heroTitle" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-        Rechaj Kat Meru Ou Fasil & Rapid an Ayiti
-      </h1>
-      <p id="heroSubtitle" class="text-slate-300 text-sm sm:text-base leading-relaxed">
-        Peye dirèkteman pa <strong class="text-amber-300">Natcash</strong> oswa <strong class="text-red-400">Moncash</strong> sou non <strong class="text-white">Mehdi ARILUS</strong>. Kalkile montan ou an HTG touswit epi konfime sou WhatsApp.
-      </p>
-      <div class="flex flex-wrap justify-center gap-2 pt-1 text-xs text-slate-300">
-        <span id="pillMin" class="px-3 py-1 rounded-lg bg-navy-800 border border-slate-700">💵 Minimòm : $5</span>
-        <span id="pillTime" class="px-3 py-1 rounded-lg bg-navy-800 border border-slate-700">⏱️ Livrezon : 10 a 30 minit</span>
-        <span id="pillSupport" class="px-3 py-1 rounded-lg bg-navy-800 border border-slate-700">💬 Sipò WhatsApp : +509 3215-0976</span>
-      </div>
+    <section class="section-head">
+      <span id="t-pill-services" class="pill-label">SÈVIS YO</span>
+      <h1 id="t-choose-title" class="section-title">Klike sou foto sèvis la pou w antre.</h1>
     </section>
 
-    <!-- Calculator & Order Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- Left: Calculator & Breakdown -->
-      <div class="lg:col-span-6 bg-navy-800 border border-slate-700/80 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl">
-        <h2 id="calcTitle" class="text-lg font-bold text-white flex items-center gap-2">
-          <span>🧮</span> Kalkilatris Rechaj Meru
-        </h2>
-
-        <div>
-          <label id="amountLabel" for="usdAmount" class="block text-sm font-medium text-slate-300 mb-1.5">
-            Montan ou vle rechaje sou kat Meru a (USD)
-          </label>
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400 font-bold">$</span>
-            <input
-              id="usdAmount"
-              type="number"
-              min="5"
-              step="0.01"
-              value="10"
-              class="w-full pl-8 pr-16 py-3 rounded-xl bg-navy-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white font-semibold text-lg"
-            />
-            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">USD</span>
-          </div>
-          <p id="minHint" class="text-xs text-slate-400 mt-1.5">
-            Minimòm $5. Frè sèvis : $1 pou $5–$10, $2 pou $10.01–$20, $3 pou $20.01–$30, elatriye.
-          </p>
-          <p id="amountError" class="hidden text-xs text-rose-400 mt-1 font-medium"></p>
-        </div>
-
-        <!-- Breakdown Box -->
-        <div class="bg-navy-900/90 border border-slate-700/70 rounded-xl p-4 space-y-2.5 text-sm">
-          <div class="flex justify-between text-slate-300">
-            <span id="rowAmountLabel">Montan pou rechaje (USD)</span>
-            <span id="resAmount" class="font-semibold text-white">$10.00</span>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span id="rowFeeLabel">Frè sèvis</span>
-            <span id="resFee" class="font-semibold text-amber-300">$1.00</span>
-          </div>
-          <div class="flex justify-between text-slate-300">
-            <span id="rowRateLabel">To jounen an</span>
-            <span id="resRate" class="font-semibold text-emerald-300">1 USD = 145 HTG</span>
-          </div>
-          <div class="border-t border-slate-700 pt-2.5 flex justify-between items-baseline">
-            <span id="rowTotalLabel" class="font-bold text-white">Total pou peye (HTG)</span>
-            <span id="resTotalHtg" class="text-xl font-extrabold text-emerald-400">1,595 HTG</span>
-          </div>
-        </div>
-
-        <!-- Delivery Notice -->
-        <div class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3.5 text-xs text-amber-200 flex items-start gap-2.5">
-          <span class="text-base leading-none">⏳</span>
-          <p id="deliveryNoticeText">
-            <strong>Tan livrezon :</strong> Rechaj ou an ap fèt nan <strong>10 a 30 minit</strong> apre peman an konfime.
-          </p>
-        </div>
-      </div>
-
-      <!-- Right: Payment Numbers & Order Form -->
-      <div class="lg:col-span-6 bg-navy-800 border border-slate-700/80 rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl">
-        <h2 id="payTitle" class="text-lg font-bold text-white flex items-center gap-2">
-          <span>💳</span> Metòd Peman & Kòmand
-        </h2>
-
-        <!-- Method Tabs -->
-        <div class="grid grid-cols-2 gap-2 bg-navy-900 p-1.5 rounded-xl border border-slate-700">
-          <button type="button" id="tabNatcash" class="py-2 px-3 rounded-lg text-sm font-bold transition bg-amber-500 text-navy-900">
-            Natcash
-          </button>
-          <button type="button" id="tabMoncash" class="py-2 px-3 rounded-lg text-sm font-bold transition text-slate-300 hover:text-white">
-            Moncash
-          </button>
-        </div>
-
-        <!-- Account Holder -->
-        <div class="bg-navy-900/80 border border-slate-700/70 rounded-xl px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
-          <span id="holderLabel" class="text-slate-400">Non sou kont lan :</span>
-          <span class="font-bold text-white">Mehdi ARILUS</span>
-        </div>
-
-        <!-- Natcash Numbers -->
-        <div id="natcashBox" class="space-y-2.5">
-          <p id="natcashInstruction" class="text-xs text-slate-300">Chwazi youn nan nimewo Natcash sa yo epi voye total HTG ki parèt sou kalkilatris la :</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="bg-navy-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold block">Natcash 1</span>
-                <span class="font-mono font-bold text-white text-sm">3215-0976</span>
-              </div>
-              <button type="button" data-copy="3215-0976" class="copy-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 transition">
-                Kopye
-              </button>
-            </div>
-            <div class="bg-navy-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold block">Natcash 2</span>
-                <span class="font-mono font-bold text-white text-sm">3327-4750</span>
-              </div>
-              <button type="button" data-copy="3327-4750" class="copy-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 transition">
-                Kopye
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Moncash Number -->
-        <div id="moncashBox" class="hidden space-y-2.5">
-          <p id="moncashInstruction" class="text-xs text-slate-300">Voye total HTG ki parèt sou kalkilatris la sou nimewo Moncash sa a :</p>
-          <div class="bg-navy-900 border border-slate-700 rounded-xl p-3 flex items-center justify-between">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider text-rose-400 font-semibold block">Moncash</span>
-              <span class="font-mono font-bold text-white text-sm">4779-9047</span>
-            </div>
-            <button type="button" data-copy="4779-9047" class="copy-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 transition">
-              Kopye
-            </button>
-          </div>
-        </div>
-
-        <!-- Order Form -->
-        <form id="orderForm" class="space-y-3 pt-1">
-          <div>
-            <label id="lblFullName" for="fullName" class="block text-xs font-medium text-slate-300 mb-1">Non konplè ou</label>
-            <input id="fullName" type="text" required placeholder="Ex: Jean Baptiste" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label id="lblMeruId" for="meruAccount" class="block text-xs font-medium text-slate-300 mb-1">Imèl oswa ID kont Meru</label>
-              <input id="meruAccount" type="text" required placeholder="email@exemple.com / ID" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
-            </div>
-            <div>
-              <label id="lblSenderPhone" for="senderPhone" class="block text-xs font-medium text-slate-300 mb-1">Nimewo ki voye kòb la</label>
-              <input id="senderPhone" type="tel" required placeholder="32xx-xxxx / 47xx-xxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
-            </div>
-          </div>
-
-          <div>
-            <label id="lblTxId" for="txId" class="block text-xs font-medium text-slate-300 mb-1">ID Tranzaksyon (opsyonèl men rekòmande)</label>
-            <input id="txId" type="text" placeholder="Ex: TX-984321" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
-          </div>
-
-          <button id="submitOrderBtn" type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-900 font-extrabold text-sm transition shadow-lg cursor-pointer">
-            Jenere Resi & Voye sou WhatsApp
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="bg-navy-800/70 border border-slate-800 rounded-2xl p-6 space-y-4">
-      <h2 id="howTitle" class="text-xl font-bold text-white">Kijan rechaj kat Meru a mache ?</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-        <div class="bg-navy-900 border border-slate-800 rounded-xl p-4 space-y-1.5">
-          <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold text-xs">1</span>
-          <h3 id="step1Title" class="font-bold text-white">Kalkile & Peye</h3>
-          <p id="step1Desc" class="text-slate-300 text-xs leading-relaxed">Antre montan USD ou vle a (minimòm $5) epi voye total HTG la pa Natcash oswa Moncash sou non Mehdi ARILUS.</p>
-        </div>
-        <div class="bg-navy-900 border border-slate-800 rounded-xl p-4 space-y-1.5">
-          <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold text-xs">2</span>
-          <h3 id="step2Title" class="font-bold text-white">Konfime sou WhatsApp</h3>
-          <p id="step2Desc" class="text-slate-300 text-xs leading-relaxed">Ranpli enfòmasyon kont Meru ou a epi voye resi otomatik la dirèkteman sou WhatsApp +509 3215-0976.</p>
-        </div>
-        <div class="bg-navy-900 border border-slate-800 rounded-xl p-4 space-y-1.5">
-          <span class="inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold text-xs">3</span>
-          <h3 id="step3Title" class="font-bold text-white">Resevwa nan 10 a 30 Minit</h3>
-          <p id="step3Desc" class="text-slate-300 text-xs leading-relaxed">Osito peman an verifye, rechaj kat Meru ou a trete epi voye nan 10 a 30 minit.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section for SEO ("rechaj meru") -->
-    <section class="bg-navy-800/70 border border-slate-800 rounded-2xl p-6 space-y-4">
-      <h2 id="faqTitle" class="text-xl font-bold text-white">Kesyon yo poze souvan (Rechaj Meru)</h2>
-      <div class="space-y-3 text-sm">
-        <details class="bg-navy-900 border border-slate-800 rounded-xl p-4" open>
-          <summary id="faqQ1" class="font-bold text-white cursor-pointer">Nan ki kantite tan m ap resevwa rechaj kat Meru mwen an ?</summary>
-          <p id="faqA1" class="text-slate-300 text-xs mt-2 leading-relaxed">Rechaj la fèt nan <strong>10 a 30 minit</strong> apre peman Natcash oswa Moncash ou an konfime.</p>
-        </details>
-        <details class="bg-navy-900 border border-slate-800 rounded-xl p-4">
-          <summary id="faqQ2" class="font-bold text-white cursor-pointer">Ki montan minimòm pou fè yon rechaj Meru ?</summary>
-          <p id="faqA2" class="text-slate-300 text-xs mt-2 leading-relaxed">Montan minimòm lan se <strong>$5 USD</strong>. Frè sèvis la se $1 pou chak tranch $10 ($5–$10 = $1, $10.01–$20 = $2, elatriye).</p>
-        </details>
-        <details class="bg-navy-900 border border-slate-800 rounded-xl p-4">
-          <summary id="faqQ3" class="font-bold text-white cursor-pointer">Ki metòd peman ki disponib an Ayiti ?</summary>
-          <p id="faqA3" class="text-slate-300 text-xs mt-2 leading-relaxed">Ou ka peye pa <strong>Natcash</strong> (3215-0976 oswa 3327-4750) oswa pa <strong>Moncash</strong> (4779-9047) sou non <strong>Mehdi ARILUS</strong>.</p>
-        </details>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Receipt Modal -->
-  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-navy-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <h3 id="receiptTitle" class="font-bold text-lg text-white">Resi Kòmand MDAR Digitale</h3>
-        <button type="button" id="closeReceiptBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <div id="receiptBody" class="bg-navy-900 border border-slate-700/80 rounded-xl p-4 text-xs space-y-1.5 text-slate-200 font-mono whitespace-pre-line"></div>
-      <p id="receiptDeliveryNote" class="text-xs text-emerald-300 font-medium">
-        ⏱️ Tan livrezon : 10 a 30 minit apre peman an verifye.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-        <a id="whatsappSendLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-900 font-bold text-sm transition">
-          Voye sou WhatsApp
-        </a>
-        <button type="button" id="doneReceiptBtn" class="py-2.5 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm transition">
-          Fèmen
+    <section class="services-list" id="servicesList">
+      <article class="service-card selected" data-service="Meru">
+        <button type="button" class="service-photo-btn" data-service="Meru" aria-label="Antre nan sèvis Meru">
+          <img class="service-photo-img" src="./service-meru.png" alt="Foto sèvis Meru" />
         </button>
+        <div class="service-body">
+          <span class="service-tag t-tag-topup">RECHAJ</span>
+          <h2 class="service-name">Meru</h2>
+          <span class="service-link t-see-detail">Wè detay →</span>
+        </div>
+      </article>
+
+      <article class="service-card" data-service="Binance">
+        <button type="button" class="service-photo-btn" data-service="Binance" aria-label="Antre nan sèvis Binance">
+          <img class="service-photo-img" src="./service-binance.png" alt="Foto sèvis Binance" />
+        </button>
+        <div class="service-body">
+          <span class="service-tag t-tag-topup">RECHAJ</span>
+          <h2 class="service-name">Binance</h2>
+          <span class="service-link t-see-detail">Wè detay →</span>
+        </div>
+      </article>
+
+      <article class="service-card" data-service="Netflix">
+        <button type="button" class="service-photo-btn" data-service="Netflix" aria-label="Antre nan sèvis Netflix">
+          <img class="service-photo-img" src="./service-netflix.png" alt="Foto sèvis Netflix" />
+        </button>
+        <div class="service-body">
+          <span class="service-tag t-tag-sub">ABÒNMAN</span>
+          <h2 class="service-name">Netflix</h2>
+          <span class="service-link t-see-detail">Wè detay →</span>
+        </div>
+      </article>
+
+      <article class="service-card" data-service="Achte USDT">
+        <button type="button" class="service-photo-btn" data-service="Achte USDT" aria-label="Antre nan sèvis Achte USDT">
+          <img class="service-photo-img" src="./service-usdt.png" alt="Foto sèvis Achte USDT" />
+        </button>
+        <div class="service-body">
+          <span class="service-tag t-tag-topup">RECHAJ</span>
+          <h2 id="t-buy-usdt" class="service-name">Achte USDT</h2>
+          <span class="service-link t-see-detail">Wè detay →</span>
+        </div>
+      </article>
+
+      <article class="service-card" data-service="Peye Starlink">
+        <button type="button" class="service-photo-btn" data-service="Peye Starlink" aria-label="Antre nan sèvis Peye Starlink">
+          <img class="service-photo-img" src="./service-starlink.png" alt="Foto sèvis Peye Starlink" />
+        </button>
+        <div class="service-body">
+          <span id="t-tag-bill" class="service-tag">PEMAN FAKTÌ</span>
+          <h2 id="t-pay-starlink" class="service-name">Peye Starlink</h2>
+          <span class="service-link t-see-detail">Wè detay →</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="box-panel" id="orderBox">
+      <div>
+        <span class="service-tag" id="t-selected-prefix">Sèvis chwazi :</span>
+        <h2 class="service-name" id="selectedServiceTitle">Meru</h2>
       </div>
-    </div>
+
+      <div id="serviceReqHint" class="req-hint"></div>
+
+      <div id="starlinkPlansBox" class="starlink-plans-box">
+        <span id="t-plans-label" class="plans-label">Klike sou plan Starlink w ap pran an :</span>
+        <div class="plans-grid" id="starlinkPlansGrid">
+          <button type="button" class="plan-btn" data-plan="Standby Mode" data-usd="10">
+            <span class="plan-name">Standby Mode</span>
+            <span class="plan-price">$10 / mwa</span>
+          </button>
+          <button type="button" class="plan-btn active" data-plan="Residential 100 Mbps" data-usd="55">
+            <span class="plan-name">Residential 100 Mbps</span>
+            <span class="plan-price">$55 / mwa</span>
+          </button>
+          <button type="button" class="plan-btn" data-plan="Roam 100GB" data-usd="55">
+            <span class="plan-name">Roam 100GB</span>
+            <span class="plan-price">$55 / mwa</span>
+          </button>
+          <button type="button" class="plan-btn" data-plan="Roam 300GB" data-usd="85">
+            <span class="plan-name">Roam 300GB</span>
+            <span class="plan-price">$85 / mwa</span>
+          </button>
+          <button type="button" class="plan-btn" data-plan="Residential Max" data-usd="130">
+            <span class="plan-name">Residential Max</span>
+            <span class="plan-price">$130 / mwa</span>
+          </button>
+          <button type="button" class="plan-btn" data-plan="Roam Unlimited" data-usd="165">
+            <span class="plan-name">Roam Unlimited</span>
+            <span class="plan-price">$165 / mwa</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label id="t-lbl-usdt" for="usdtAmount">Montan (USD / USDT)</label>
+        <input type="number" id="usdtAmount" min="1" step="0.01" value="10" />
+      </div>
+
+      <div class="field-group">
+        <label id="t-lbl-method" for="payMethod">Mwayen peman</label>
+        <select id="payMethod">
+          <option value="Natcash">Natcash — +509 3215-0976</option>
+          <option value="Moncash">Moncash — +509 3215-0976</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label id="t-lbl-primary" for="primaryField"></label>
+        <input type="text" id="primaryField" />
+      </div>
+
+      <div class="field-group">
+        <label id="t-lbl-secondary" for="secondaryField"></label>
+        <input type="text" id="secondaryField" />
+      </div>
+
+      <div class="calc-summary">
+        <div class="calc-line">
+          <span id="t-rate-lbl">To echanj</span>
+          <strong id="rateDisplay">1 USDT = 145 HTG</strong>
+        </div>
+        <div class="calc-line">
+          <span id="t-fee-lbl">Frè sèvis</span>
+          <strong id="feeDisplay">250 HTG</strong>
+        </div>
+        <div class="calc-line calc-total">
+          <span id="t-total-lbl">Total pou peye (HTG)</span>
+          <strong id="totalDisplay">1,700 HTG</strong>
+        </div>
+      </div>
+
+      <p class="step-desc" id="t-eta">
+        Livrezon estimé : 10–30 minit apre peman sou +509 3215-0976.
+      </p>
+
+      <button type="button" id="confirmOrderBtn" class="btn-action btn-green">
+        Konfime demand lan
+      </button>
+      <div id="orderMsg" class="status-text"></div>
+    </section>
+
+    <section class="section-head">
+      <span id="t-pill-how" class="pill-label">KIJAN SA MACHE</span>
+      <h2 id="t-steps-title" class="section-title">3 etap senp</h2>
+    </section>
+
+    <section class="steps-list">
+      <article class="step-card">
+        <div class="step-num">1</div>
+        <h3 id="t-step1-t" class="step-title">Klike sou foto sèvis la</h3>
+        <p id="t-step1-d" class="step-desc">
+          Meru, Binance, Netflix, Achte USDT oswa Peye Starlink. Pou Starlink, jis klike sou plan w ap pran an.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <div class="step-num">2</div>
+        <h3 id="t-step2-t" class="step-title">Peye via Natcash oswa Moncash</h3>
+        <p id="t-step2-d" class="step-desc">
+          Voye total HTG la sou +509 3215-0976 epi mete enfòmasyon kont oswa idantifyan sèvis la.
+        </p>
+      </article>
+
+      <article class="step-card">
+        <div class="step-num">3</div>
+        <h3 id="t-step3-t" class="step-title">Resevwa livrezon rapid</h3>
+        <p id="t-step3-d" class="step-desc">
+          Tranzaksyon an trete an 10–30 minit apre verifikasyon peman an.
+        </p>
+      </article>
+    </section>
+
+    <section class="box-panel">
+      <h2 class="step-title" id="t-admin-head">Aksè Administratè</h2>
+      <div class="field-group">
+        <label id="t-lbl-pin" for="adminPin">Kòd PIN</label>
+        <input type="password" id="adminPin" maxlength="6" placeholder="****" />
+      </div>
+      <button type="button" id="adminUnlockBtn" class="btn-action btn-dark">
+        Ouvri panèl admin
+      </button>
+      <div id="adminStatus" class="status-text"></div>
+
+      <div id="adminDrawer" class="admin-drawer">
+        <div class="field-group">
+          <label id="t-lbl-rate-edit" for="rateInput">Nouvo to (HTG pou 1 USDT)</label>
+          <input type="number" id="rateInput" min="1" step="1" value="145" />
+        </div>
+        <button type="button" id="saveRateBtn" class="btn-action btn-green">
+          Anrejistre to a
+        </button>
+        <div id="adminLogs"></div>
+      </div>
+    </section>
   </div>
 
-  <!-- Admin PIN & Dashboard Modal -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-navy-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <h3 class="font-bold text-lg text-white">Espas Administrasyon • MDAR Digitale</h3>
-        <button type="button" id="closeAdminBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-
-      <!-- PIN Gate -->
-      <div id="adminPinBox" class="space-y-3">
-        <label for="adminPinInput" class="block text-xs text-slate-300">Antre kòd PIN Admin nan :</label>
-        <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white font-mono text-center tracking-widest" />
-        <p id="adminPinError" class="hidden text-xs text-rose-400">Kòd PIN lan pa kòrèk.</p>
-        <button type="button" id="unlockAdminBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-900 font-bold text-sm transition">
-          Debloke
-        </button>
-      </div>
-
-      <!-- Admin Controls -->
-      <div id="adminPanelBox" class="hidden space-y-4">
-        <div>
-          <label for="adminRateInput" class="block text-xs font-medium text-slate-300 mb-1">To jounen an (HTG pou 1 USD)</label>
-          <input id="adminRateInput" type="number" step="0.5" min="1" class="w-full px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-white font-bold" />
-        </div>
-        <div>
-          <span class="block text-xs font-medium text-slate-300 mb-1">Dènye kòmand sou aparèy sa a</span>
-          <div id="adminOrdersList" class="max-h-40 overflow-y-auto bg-navy-900 border border-slate-700 rounded-xl p-3 text-xs space-y-2 text-slate-300"></div>
-        </div>
-        <div class="flex gap-2">
-          <button type="button" id="saveRateBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-900 font-bold text-sm transition">
-            Anrejistre To a
-          </button>
-          <button type="button" id="clearOrdersBtn" class="py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-semibold text-xs transition">
-            Efase Istorik
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="bg-navy-800 border-t border-slate-800 py-5 px-4 text-xs text-slate-400">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p>© <span id="yearSpan">2026</span> MDAR Digitale — Mehdi ARILUS. Tous droits réservés.</p>
-      <div class="flex items-center gap-4">
-        <a href="https://wa.me/50932150976" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">WhatsApp: +509 3215-0976</a>
-        <button type="button" id="openAdminBtn" class="text-slate-400 hover:text-white underline cursor-pointer">Admin</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a
-    href="https://wa.me/50932150976?text=Bonjou%20MDAR%20Digitale%2C%20mwen%20bezwen%20enf%C3%B2masyon%20sou%20rechaj%20kat%20Meru."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp MDAR Digitale"
-    class="fixed bottom-5 right-5 z-30 w-13 h-13 rounded-full bg-emerald-500 hover:bg-emerald-400 text-navy-900 flex items-center justify-center shadow-xl font-extrabold text-xl transition"
-  >
+  <a class="wa-float" href="https://wa.me/50932150976" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
     WA
   </a>
 
   <script>
-    const ADMIN_PIN = '1698';
-    const WHATSAPP_NUMBER = '50932150976';
-    const STORAGE_KEYS = {
-      rate: 'mdar_meru_rate_htg',
-      lang: 'mdar_meru_lang',
-      orders: 'mdar_meru_orders'
-    };
+    (function () {
+      const CUSTOM_ASSETS = {
+        logoUrl: "./logo-mdar.png"
+      };
 
-    const I18N = {
-      ht: {
-        headerTagline: 'Rechaj Kat Meru • Natcash & Moncash',
-        heroBadge: '⚡ Livrezon : 10 a 30 minit apre peman an konfime',
-        heroTitle: 'Rechaj Kat Meru Ou Fasil & Rapid an Ayiti',
-        heroSubtitle: 'Peye dirèkteman pa <strong class="text-amber-300">Natcash</strong> oswa <strong class="text-red-400">Moncash</strong> sou non <strong class="text-white">Mehdi ARILUS</strong>. Kalkile montan ou an HTG touswit epi konfime sou WhatsApp.',
-        pillMin: '💵 Minimòm : $5',
-        pillTime: '⏱️ Livrezon : 10 a 30 minit',
-        pillSupport: '💬 Sipò WhatsApp : +509 3215-0976',
-        calcTitle: 'Kalkilatris Rechaj Meru',
-        amountLabel: 'Montan ou vle rechaje sou kat Meru a (USD)',
-        minHint: 'Minimòm $5. Frè sèvis : $1 pou $5–$10, $2 pou $10.01–$20, $3 pou $20.01–$30, elatriye.',
-        minError: 'Montan minimòm lan se $5.00 USD.',
-        rowAmountLabel: 'Montan pou rechaje (USD)',
-        rowFeeLabel: 'Frè sèvis',
-        rowRateLabel: 'To jounen an',
-        rowTotalLabel: 'Total pou peye (HTG)',
-        deliveryNoticeText: '<strong>Tan livrezon :</strong> Rechaj ou an ap fèt nan <strong>10 a 30 minit</strong> apre peman an konfime.',
-        payTitle: 'Metòd Peman & Kòmand',
-        holderLabel: 'Non sou kont lan :',
-        natcashInstruction: 'Chwazi youn nan nimewo Natcash sa yo epi voye total HTG ki parèt sou kalkilatris la :',
-        moncashInstruction: 'Voye total HTG ki parèt sou kalkilatris la sou nimewo Moncash sa a :',
-        copyText: 'Kopye',
-        copiedText: 'Kopye!',
-        lblFullName: 'Non konplè ou',
-        lblMeruId: 'Imèl oswa ID kont Meru',
-        lblSenderPhone: 'Nimewo ki voye kòb la',
-        lblTxId: 'ID Tranzaksyon (opsyonèl)',
-        submitOrderBtn: 'Jenere Resi & Voye sou WhatsApp',
-        howTitle: 'Kijan rechaj kat Meru a mache ?',
-        step1Title: 'Kalkile & Peye',
-        step1Desc: 'Antre montan USD ou vle a (minimòm $5) epi voye total HTG la pa Natcash oswa Moncash sou non Mehdi ARILUS.',
-        step2Title: 'Konfime sou WhatsApp',
-        step2Desc: 'Ranpli enfòmasyon kont Meru ou a epi voye resi otomatik la dirèkteman sou WhatsApp +509 3215-0976.',
-        step3Title: 'Resevwa nan 10 a 30 Minit',
-        step3Desc: 'Osito peman an verifye, rechaj kat Meru ou a trete epi voye nan 10 a 30 minit.',
-        faqTitle: 'Kesyon yo poze souvan (Rechaj Meru)',
-        faqQ1: 'Nan ki kantite tan m ap resevwa rechaj kat Meru mwen an ?',
-        faqA1: 'Rechaj la fèt nan <strong>10 a 30 minit</strong> apre peman Natcash oswa Moncash ou an konfime.',
-        faqQ2: 'Ki montan minimòm pou fè yon rechaj Meru ?',
-        faqA2: 'Montan minimòm lan se <strong>$5 USD</strong>. Frè sèvis la se $1 pou chak tranch $10 ($5–$10 = $1, $10.01–$20 = $2, elatriye).',
-        faqQ3: 'Ki metòd peman ki disponib an Ayiti ?',
-        faqA3: 'Ou ka peye pa <strong>Natcash</strong> (3215-0976 oswa 3327-4750) oswa pa <strong>Moncash</strong> (4779-9047) sou non <strong>Mehdi ARILUS</strong>.',
-        receiptTitle: 'Resi Kòmand MDAR Digitale',
-        receiptDeliveryNote: '⏱️ Tan livrezon : 10 a 30 minit apre peman an verifye.',
-        whatsappBtn: 'Voye sou WhatsApp',
-        closeBtn: 'Fèmen'
-      },
-      fr: {
-        headerTagline: 'Recharge Carte Meru • Natcash & Moncash',
-        heroBadge: '⚡ Livraison : 10 à 30 minutes après confirmation du paiement',
-        heroTitle: 'Rechargez Votre Carte Meru Facilement & Rapidement en Haïti',
-        heroSubtitle: 'Payez directement par <strong class="text-amber-300">Natcash</strong> ou <strong class="text-red-400">Moncash</strong> au nom de <strong class="text-white">Mehdi ARILUS</strong>. Calculez votre montant en HTG instantanément et validez sur WhatsApp.',
-        pillMin: '💵 Minimum : $5',
-        pillTime: '⏱️ Livraison : 10 à 30 minutes',
-        pillSupport: '💬 Support WhatsApp : +509 3215-0976',
-        calcTitle: 'Calculateur Recharge Meru',
-        amountLabel: 'Montant à recharger sur la carte Meru (USD)',
-        minHint: 'Minimum $5. Frais de service : $1 pour $5–$10, $2 pour $10.01–$20, $3 pour $20.01–$30, etc.',
-        minError: 'Le montant minimum est de $5.00 USD.',
-        rowAmountLabel: 'Montant à recharger (USD)',
-        rowFeeLabel: 'Frais de service',
-        rowRateLabel: 'Taux du jour',
-        rowTotalLabel: 'Total à payer (HTG)',
-        deliveryNoticeText: '<strong>Délai de livraison :</strong> Votre recharge est effectuée en <strong>10 à 30 minutes</strong> après confirmation du paiement.',
-        payTitle: 'Mode de Paiement & Commande',
-        holderLabel: 'Titulaire du compte :',
-        natcashInstruction: 'Choisissez l’un des numéros Natcash suivants et envoyez le total en HTG affiché :',
-        moncashInstruction: 'Envoyez le total en HTG affiché sur ce numéro Moncash :',
-        copyText: 'Copier',
-        copiedText: 'Copié !',
-        lblFullName: 'Nom complet',
-        lblMeruId: 'Email ou ID compte Meru',
-        lblSenderPhone: 'Numéro expéditeur',
-        lblTxId: 'ID Transaction (optionnel)',
-        submitOrderBtn: 'Générer le Reçu & Envoyer sur WhatsApp',
-        howTitle: 'Comment fonctionne la recharge Meru ?',
-        step1Title: 'Calculez & Payez',
-        step1Desc: 'Entrez le montant USD souhaité (minimum $5) et envoyez le total HTG par Natcash ou Moncash au nom de Mehdi ARILUS.',
-        step2Title: 'Confirmez sur WhatsApp',
-        step2Desc: 'Remplissez les infos de votre compte Meru et envoyez le reçu automatiquement sur WhatsApp +509 3215-0976.',
-        step3Title: 'Recevez en 10 à 30 Minutes',
-        step3Desc: 'Dès vérification du paiement, votre carte Meru est rechargée en 10 à 30 minutes.',
-        faqTitle: 'Questions fréquentes (Recharge Meru)',
-        faqQ1: 'En combien de temps vais-je recevoir ma recharge Meru ?',
-        faqA1: 'La recharge est traitée en <strong>10 à 30 minutes</strong> après confirmation de votre paiement Natcash ou Moncash.',
-        faqQ2: 'Quel est le montant minimum pour recharger Meru ?',
-        faqA2: 'Le montant minimum est de <strong>$5 USD</strong>. Les frais sont de $1 par tranche de $10 ($5–$10 = $1, $10.01–$20 = $2, etc.).',
-        faqQ3: 'Quels moyens de paiement sont acceptés en Haïti ?',
-        faqA3: 'Vous pouvez payer par <strong>Natcash</strong> (3215-0976 ou 3327-4750) ou par <strong>Moncash</strong> (4779-9047) au nom de <strong>Mehdi ARILUS</strong>.',
-        receiptTitle: 'Reçu Commande MDAR Digitale',
-        receiptDeliveryNote: '⏱️ Délai de livraison : 10 à 30 minutes après vérification du paiement.',
-        whatsappBtn: 'Envoyer sur WhatsApp',
-        closeBtn: 'Fermer'
-      },
-      en: {
-        headerTagline: 'Meru Card Top-Up • Natcash & Moncash',
-        heroBadge: '⚡ Delivery : 10 to 30 minutes after payment confirmation',
-        heroTitle: 'Top Up Your Meru Card Easily & Fast in Haiti',
-        heroSubtitle: 'Pay directly via <strong class="text-amber-300">Natcash</strong> or <strong class="text-red-400">Moncash</strong> under <strong class="text-white">Mehdi ARILUS</strong>. Calculate your HTG total instantly and confirm on WhatsApp.',
-        pillMin: '💵 Minimum : $5',
-        pillTime: '⏱️ Delivery : 10 to 30 minutes',
-        pillSupport: '💬 WhatsApp Support : +509 3215-0976',
-        calcTitle: 'Meru Top-Up Calculator',
-        amountLabel: 'Amount to top up on Meru card (USD)',
-        minHint: 'Minimum $5. Service fee: $1 for $5–$10, $2 for $10.01–$20, $3 for $20.01–$30, etc.',
-        minError: 'Minimum amount is $5.00 USD.',
-        rowAmountLabel: 'Top-up Amount (USD)',
-        rowFeeLabel: 'Service Fee',
-        rowRateLabel: 'Today’s Rate',
-        rowTotalLabel: 'Total to Pay (HTG)',
-        deliveryNoticeText: '<strong>Delivery time:</strong> Your top-up is completed within <strong>10 to 30 minutes</strong> after payment confirmation.',
-        payTitle: 'Payment Method & Order',
-        holderLabel: 'Account Holder :',
-        natcashInstruction: 'Choose one of these Natcash numbers and send the displayed HTG total:',
-        moncashInstruction: 'Send the displayed HTG total to this Moncash number:',
-        copyText: 'Copy',
-        copiedText: 'Copied!',
-        lblFullName: 'Full Name',
-        lblMeruId: 'Meru Account Email or ID',
-        lblSenderPhone: 'Sender Phone Number',
-        lblTxId: 'Transaction ID (optional)',
-        submitOrderBtn: 'Generate Receipt & Send on WhatsApp',
-        howTitle: 'How does Meru top-up work?',
-        step1Title: 'Calculate & Pay',
-        step1Desc: 'Enter your USD amount (minimum $5) and send the HTG total via Natcash or Moncash to Mehdi ARILUS.',
-        step2Title: 'Confirm on WhatsApp',
-        step2Desc: 'Enter your Meru account details and send the receipt directly to WhatsApp +509 3215-0976.',
-        step3Title: 'Receive in 10 to 30 Minutes',
-        step3Desc: 'Once payment is verified, your Meru card top-up is processed in 10 to 30 minutes.',
-        faqTitle: 'Frequently Asked Questions (Meru Top-Up)',
-        faqQ1: 'How fast will I receive my Meru top-up?',
-        faqA1: 'Top-ups are delivered within <strong>10 to 30 minutes</strong> after Natcash or Moncash payment confirmation.',
-        faqQ2: 'What is the minimum Meru top-up amount?',
-        faqA2: 'The minimum amount is <strong>$5 USD</strong>. Fees are $1 per $10 tier ($5–$10 = $1, $10.01–$20 = $2, etc.).',
-        faqQ3: 'Which payment methods are available in Haiti?',
-        faqA3: 'You can pay via <strong>Natcash</strong> (3215-0976 or 3327-4750) or <strong>Moncash</strong> (4779-9047) under <strong>Mehdi ARILUS</strong>.',
-        receiptTitle: 'MDAR Digitale Order Receipt',
-        receiptDeliveryNote: '⏱️ Delivery time: 10 to 30 minutes after payment verification.',
-        whatsappBtn: 'Send on WhatsApp',
-        closeBtn: 'Close'
-      },
-      es: {
-        headerTagline: 'Recarga Tarjeta Meru • Natcash & Moncash',
-        heroBadge: '⚡ Entrega : 10 a 30 minutos tras confirmar el pago',
-        heroTitle: 'Recarga Tu Tarjeta Meru Fácil y Rápido en Haití',
-        heroSubtitle: 'Paga directamente por <strong class="text-amber-300">Natcash</strong> o <strong class="text-red-400">Moncash</strong> a nombre de <strong class="text-white">Mehdi ARILUS</strong>. Calcula el total en HTG al instante y confirma por WhatsApp.',
-        pillMin: '💵 Mínimo : $5',
-        pillTime: '⏱️ Entrega : 10 a 30 minutos',
-        pillSupport: '💬 Soporte WhatsApp : +509 3215-0976',
-        calcTitle: 'Calculadora Recarga Meru',
-        amountLabel: 'Monto a recargar en la tarjeta Meru (USD)',
-        minHint: 'Mínimo $5. Comisión de servicio: $1 por $5–$10, $2 por $10.01–$20, $3 por $20.01–$30, etc.',
-        minError: 'El monto mínimo es de $5.00 USD.',
-        rowAmountLabel: 'Monto a recargar (USD)',
-        rowFeeLabel: 'Comisión de servicio',
-        rowRateLabel: 'Tasa del día',
-        rowTotalLabel: 'Total a pagar (HTG)',
-        deliveryNoticeText: '<strong>Tiempo de entrega:</strong> Tu recarga se realiza en <strong>10 a 30 minutos</strong> tras confirmar el pago.',
-        payTitle: 'Método de Pago y Pedido',
-        holderLabel: 'Titular de la cuenta :',
-        natcashInstruction: 'Elige uno de estos números Natcash y envía el total en HTG mostrado:',
-        moncashInstruction: 'Envía el total en HTG mostrado a este número Moncash:',
-        copyText: 'Copiar',
-        copiedText: '¡Copiado!',
-        lblFullName: 'Nombre completo',
-        lblMeruId: 'Correo o ID de cuenta Meru',
-        lblSenderPhone: 'Número que envía el pago',
-        lblTxId: 'ID de Transacción (opcional)',
-        submitOrderBtn: 'Generar Recibo y Enviar por WhatsApp',
-        howTitle: '¿Cómo funciona la recarga Meru?',
-        step1Title: 'Calcula y Paga',
-        step1Desc: 'Ingresa el monto en USD (mínimo $5) y envía el total en HTG por Natcash o Moncash a nombre de Mehdi ARILUS.',
-        step2Title: 'Confirma por WhatsApp',
-        step2Desc: 'Completa los datos de tu cuenta Meru y envía el recibo automáticamente por WhatsApp +509 3215-0976.',
-        step3Title: 'Recibe en 10 a 30 Minutos',
-        step3Desc: 'Una vez verificado el pago, tu recarga Meru se procesa en 10 a 30 minutos.',
-        faqTitle: 'Preguntas frecuentes (Recarga Meru)',
-        faqQ1: '¿En cuánto tiempo recibiré mi recarga Meru?',
-        faqA1: 'La recarga se entrega en <strong>10 a 30 minutos</strong> tras confirmar tu pago por Natcash o Moncash.',
-        faqQ2: '¿Cuál es el monto mínimo para recargar Meru?',
-        faqA2: 'El monto mínimo es de <strong>$5 USD</strong>. La comisión es de $1 por cada tramo de $10 ($5–$10 = $1, $10.01–$20 = $2, etc.).',
-        faqQ3: '¿Qué métodos de pago están disponibles en Haití?',
-        faqA3: 'Puedes pagar por <strong>Natcash</strong> (3215-0976 o 3327-4750) o por <strong>Moncash</strong> (4779-9047) a nombre de <strong>Mehdi ARILUS</strong>.',
-        receiptTitle: 'Recibo Pedido MDAR Digitale',
-        receiptDeliveryNote: '⏱️ Tiempo de entrega: 10 a 30 minutos tras verificar el pago.',
-        whatsappBtn: 'Enviar por WhatsApp',
-        closeBtn: 'Cerrar'
-      }
-    };
-
-    let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'ht';
-    let currentRate = parseFloat(localStorage.getItem(STORAGE_KEYS.rate)) || 145;
-    let paymentMethod = 'Natcash';
-    let latestReceiptText = '';
-
-    const usdInput = document.getElementById('usdAmount');
-    const amountError = document.getElementById('amountError');
-    const resAmount = document.getElementById('resAmount');
-    const resFee = document.getElementById('resFee');
-    const resRate = document.getElementById('resRate');
-    const resTotalHtg = document.getElementById('resTotalHtg');
-    const submitOrderBtn = document.getElementById('submitOrderBtn');
-
-    function calcFee(amount) {
-      if (isNaN(amount) || amount < 5) return 0;
-      return Math.ceil(amount / 10);
-    }
-
-    function updateCalculator() {
-      const t = I18N[currentLang] || I18N.ht;
-      const raw = parseFloat(usdInput.value);
-      const valid = !isNaN(raw) && raw >= 5;
-
-      if (!valid) {
-        amountError.textContent = t.minError;
-        amountError.classList.remove('hidden');
-        resAmount.textContent = '$0.00';
-        resFee.textContent = '$0.00';
-        resRate.textContent = `1 USD = ${currentRate} HTG`;
-        resTotalHtg.textContent = '0 HTG';
-        submitOrderBtn.disabled = true;
-        submitOrderBtn.classList.add('opacity-50', 'cursor-not-allowed');
-        return null;
+      if (CUSTOM_ASSETS.logoUrl) {
+        const logoImg = document.getElementById("customLogoImg");
+        const logoTxt = document.getElementById("defaultLogoText");
+        logoImg.src = CUSTOM_ASSETS.logoUrl;
+        logoImg.onload = function () {
+          logoImg.style.display = "block";
+          logoTxt.style.display = "none";
+        };
       }
 
-      amountError.classList.add('hidden');
-      submitOrderBtn.disabled = false;
-      submitOrderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      const STARLINK_FEE_USD = 7;
 
-      const fee = calcFee(raw);
-      const totalUsd = raw + fee;
-      const totalHtg = Math.round(totalUsd * currentRate);
+      const serviceRequirements = {
+        Meru: {
+          ht: {
+            hint: "Enfo bezwen pou Meru : Imèl ki lye ak kont Meru a + 4 dènye chif oswa idantifyan kat/kont lan.",
+            pLbl: "Imèl kont Meru kliyan an",
+            pPh: "egzanp: kliyan@gmail.com",
+            sLbl: "4 dènye chif kat oswa nòt kont Meru",
+            sPh: "egzanp: 4829 oswa rechaj USD"
+          },
+          fr: {
+            hint: "Infos requises pour Meru : Email lié au compte Meru + 4 derniers chiffres ou référence de carte.",
+            pLbl: "Email du compte Meru",
+            pPh: "ex: client@gmail.com",
+            sLbl: "4 derniers chiffres de la carte ou note",
+            sPh: "ex: 4829 ou recharge carte"
+          },
+          en: {
+            hint: "Required info for Meru: Email linked to Meru account + last 4 digits or card/account note.",
+            pLbl: "Meru account email",
+            pPh: "e.g. client@gmail.com",
+            sLbl: "Last 4 digits of card or note",
+            sPh: "e.g. 4829 or USD top-up"
+          },
+          es: {
+            hint: "Datos requeridos para Meru: Correo vinculado a Meru + últimos 4 dígitos o referencia.",
+            pLbl: "Correo de la cuenta Meru",
+            pPh: "ej: cliente@gmail.com",
+            sLbl: "Últimos 4 dígitos de la tarjeta o nota",
+            sPh: "ej: 4829 o recarga USD"
+          }
+        },
+        Binance: {
+          ht: {
+            hint: "Enfo bezwen pou Binance : Binance ID (UID) kliyan an + Imèl oswa rezo transfè a.",
+            pLbl: "Binance ID (UID)",
+            pPh: "egzanp: 847291045",
+            sLbl: "Imèl kont Binance oswa rezo (Binance Pay / BEP20)",
+            sPh: "egzanp: kliyan@gmail.com / Binance Pay"
+          },
+          fr: {
+            hint: "Infos requises pour Binance : Binance ID (UID) du client + Email ou mode de transfert.",
+            pLbl: "Binance ID (UID)",
+            pPh: "ex: 847291045",
+            sLbl: "Email Binance ou méthode (Binance Pay / BEP20)",
+            sPh: "ex: client@gmail.com / Binance Pay"
+          },
+          en: {
+            hint: "Required info for Binance: Client Binance ID (UID) + email or transfer method.",
+            pLbl: "Binance ID (UID)",
+            pPh: "e.g. 847291045",
+            sLbl: "Binance email or transfer method (Binance Pay / BEP20)",
+            sPh: "e.g. client@gmail.com / Binance Pay"
+          },
+          es: {
+            hint: "Datos requeridos para Binance: Binance ID (UID) del cliente + correo o método de envío.",
+            pLbl: "Binance ID (UID)",
+            pPh: "ej: 847291045",
+            sLbl: "Correo Binance o método (Binance Pay / BEP20)",
+            sPh: "ej: cliente@gmail.com / Binance Pay"
+          }
+        },
+        Netflix: {
+          ht: {
+            hint: "Enfo bezwen pou Netflix : Imèl kont Netflix la + Fòma abònman an (1 mwa, pwofil oswa kont konplè).",
+            pLbl: "Imèl kont Netflix la",
+            pPh: "egzanp: kliyan@gmail.com",
+            sLbl: "Tip plan oswa dire abònman an",
+            sPh: "egzanp: 1 mwa / Ultra HD"
+          },
+          fr: {
+            hint: "Infos requises pour Netflix : Email du compte Netflix + formule souhaitée (durée / profil).",
+            pLbl: "Email du compte Netflix",
+            pPh: "ex: client@gmail.com",
+            sLbl: "Durée ou formule d'abonnement",
+            sPh: "ex: 1 mois / 4K"
+          },
+          en: {
+            hint: "Required info for Netflix: Netflix account email + plan or duration requested.",
+            pLbl: "Netflix account email",
+            pPh: "e.g. client@gmail.com",
+            sLbl: "Plan or subscription duration",
+            sPh: "e.g. 1 month / Standard"
+          },
+          es: {
+            hint: "Datos requeridos para Netflix: Correo de la cuenta Netflix + plan o duración.",
+            pLbl: "Correo de la cuenta Netflix",
+            pPh: "ej: cliente@gmail.com",
+            sLbl: "Plan o duración de la suscripción",
+            sPh: "ej: 1 mes / HD"
+          }
+        },
+        "Achte USDT": {
+          ht: {
+            hint: "Enfo bezwen pou Achte USDT : Adrès bous (Wallet) USDT kliyan an + Rezo bous lan (TRC20, BEP20, Polygon).",
+            pLbl: "Adrès bous USDT (Wallet Address)",
+            pPh: "egzanp: Txxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            sLbl: "Rezo bous lan (TRC20 / BEP20 / ERC20)",
+            sPh: "egzanp: TRC20 oswa BEP20"
+          },
+          fr: {
+            hint: "Infos requises pour Acheter USDT : Adresse du portefeuille USDT + réseau (TRC20, BEP20).",
+            pLbl: "Adresse du portefeuille USDT",
+            pPh: "ex: Txxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            sLbl: "Réseau du portefeuille (TRC20 / BEP20)",
+            sPh: "ex: TRC20 ou BEP20"
+          },
+          en: {
+            hint: "Required info for Buy USDT: Client USDT wallet address + network (TRC20, BEP20).",
+            pLbl: "USDT wallet address",
+            pPh: "e.g. Txxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            sLbl: "Wallet network (TRC20 / BEP20)",
+            sPh: "e.g. TRC20 or BEP20"
+          },
+          es: {
+            hint: "Datos requeridos para Comprar USDT: Dirección de billetera USDT + red (TRC20, BEP20).",
+            pLbl: "Dirección de billetera USDT",
+            pPh: "ej: Txxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            sLbl: "Red de la billetera (TRC20 / BEP20)",
+            sPh: "ej: TRC20 o BEP20"
+          }
+        },
+        "Peye Starlink": {
+          ht: {
+            hint: "Enfo bezwen pou Starlink : Klike sou plan w ap pran an (frè sèvis fiks = $7 USD), epi mete Imèl kont Starlink la + Nimewo kont / KIT ID.",
+            pLbl: "Imèl kont Starlink la",
+            pPh: "egzanp: kliyan@starlink-mail.com",
+            sLbl: "Nimewo kont Starlink / KIT ID",
+            sPh: "egzanp: ACC-12345678-90123-45"
+          },
+          fr: {
+            hint: "Infos Starlink : Choisissez votre plan (frais fixes = $7 USD) + Email Starlink + Numéro de compte / KIT ID.",
+            pLbl: "Email du compte Starlink",
+            pPh: "ex: client@mail.com",
+            sLbl: "Numéro de compte Starlink / KIT ID",
+            sPh: "ex: ACC-12345678-90123-45"
+          },
+          en: {
+            hint: "Starlink info: Tap your plan (fixed fee = $7 USD) + Starlink account email + Account number / KIT ID.",
+            pLbl: "Starlink account email",
+            pPh: "e.g. client@mail.com",
+            sLbl: "Starlink account number / KIT ID",
+            sPh: "e.g. ACC-12345678-90123-45"
+          },
+          es: {
+            hint: "Datos Starlink: Elige tu plan (comisión fija = $7 USD) + Correo Starlink + Número de cuenta / KIT ID.",
+            pLbl: "Correo de la cuenta Starlink",
+            pPh: "ej: cliente@correo.com",
+            sLbl: "Número de cuenta Starlink / KIT ID",
+            sPh: "ej: ACC-12345678-90123-45"
+          }
+        }
+      };
 
-      resAmount.textContent = `$${raw.toFixed(2)}`;
-      resFee.textContent = `$${fee.toFixed(2)}`;
-      resRate.textContent = `1 USD = ${currentRate} HTG`;
-      resTotalHtg.textContent = `${totalHtg.toLocaleString('en-US')} HTG`;
+      const i18n = {
+        ht: {
+          talk: "Pale ak nou",
+          fast: "Trete an kèk minit",
+          paybadge: "Peman Natcash Ajan",
+          noacc: "Pa bezwen kont",
+          pillServices: "SÈVIS YO",
+          chooseTitle: "Klike sou foto sèvis la pou w antre.",
+          tagTopup: "RECHAJ",
+          tagSub: "ABÒNMAN",
+          tagBill: "PEMAN FAKTÌ",
+          buyUsdt: "Achte USDT",
+          payStarlink: "Peye Starlink",
+          seeDetail: "Wè detay →",
+          selectedPrefix: "Sèvis chwazi :",
+          plansLabel: "Klike sou plan Starlink w ap pran an :",
+          lblUsdt: "Montan (USD / USDT)",
+          lblMethod: "Mwayen peman",
+          rateLbl: "To echanj",
+          feeLbl: "Frè sèvis",
+          totalLbl: "Total pou peye (HTG)",
+          eta: "Livrezon estimé : 10–30 minit apre peman sou +509 3215-0976.",
+          confirmOrder: "Konfime demand lan",
+          pillHow: "KIJAN SA MACHE",
+          stepsTitle: "3 etap senp",
+          step1T: "Klike sou foto sèvis la",
+          step1D: "Meru, Binance, Netflix, Achte USDT oswa Peye Starlink. Pou Starlink, jis klike sou plan w ap pran an.",
+          step2T: "Peye via Natcash oswa Moncash",
+          step2D: "Voye total HTG la sou +509 3215-0976 epi mete enfòmasyon kont oswa idantifyan sèvis la.",
+          step3T: "Resevwa livrezon rapid",
+          step3D: "Tranzaksyon an trete an 10–30 minit apre verifikasyon peman an.",
+          adminHead: "Aksè Administratè",
+          lblPin: "Kòd PIN",
+          unlockBtn: "Ouvri panèl admin",
+          lblRateEdit: "Nouvo to (HTG pou 1 USDT)",
+          saveRate: "Anrejistre to a",
+          pinErr: "PIN la pa bon.",
+          pinOk: "Panèl admin ouvri.",
+          rateSaved: "To echanj lan mete ajou.",
+          orderSaved: "{service}{planTxt} ({info1}) — Total : {total} HTG via {method} (+509 3215-0976)."
+        },
+        fr: {
+          talk: "Parlez avec nous",
+          fast: "Traité en quelques minutes",
+          paybadge: "Paiement Natcash Agent",
+          noacc: "Sans création de compte",
+          pillServices: "SERVICES",
+          chooseTitle: "Cliquez sur la photo du service pour entrer.",
+          tagTopup: "RECHARGE",
+          tagSub: "ABONNEMENT",
+          tagBill: "FACTURE",
+          buyUsdt: "Acheter USDT",
+          payStarlink: "Payer Starlink",
+          seeDetail: "Voir détails →",
+          selectedPrefix: "Service choisi :",
+          plansLabel: "Cliquez sur le plan Starlink choisi :",
+          lblUsdt: "Montant (USD / USDT)",
+          lblMethod: "Moyen de paiement",
+          rateLbl: "Taux de change",
+          feeLbl: "Frais de service",
+          totalLbl: "Total à payer (HTG)",
+          eta: "Livraison estimée : 10–30 minutes après paiement sur +509 3215-0976.",
+          confirmOrder: "Confirmer la demande",
+          pillHow: "COMMENT ÇA MARCHE",
+          stepsTitle: "3 étapes simples",
+          step1T: "Cliquez sur la photo du service",
+          step1D: "Meru, Binance, Netflix, Acheter USDT ou Payer Starlink. Cliquez simplement sur votre plan Starlink.",
+          step2T: "Payez via Natcash ou Moncash",
+          step2D: "Envoyez le total en HTG au +509 3215-0976 et saisissez vos informations.",
+          step3T: "Recevez rapidement",
+          step3D: "Traitement en 10–30 minutes après confirmation du paiement.",
+          adminHead: "Accès Administrateur",
+          lblPin: "Code PIN",
+          unlockBtn: "Ouvrir le panneau admin",
+          lblRateEdit: "Nouveau taux (HTG pour 1 USDT)",
+          saveRate: "Enregistrer le taux",
+          pinErr: "Code PIN incorrect.",
+          pinOk: "Panneau admin déverrouillé.",
+          rateSaved: "Taux de change mis à jour.",
+          orderSaved: "{service}{planTxt} ({info1}) — Total : {total} HTG via {method} (+509 3215-0976)."
+        },
+        en: {
+          talk: "Talk to us",
+          fast: "Processed in minutes",
+          paybadge: "Natcash Agent Pay",
+          noacc: "No account needed",
+          pillServices: "SERVICES",
+          chooseTitle: "Tap a service photo to enter.",
+          tagTopup: "TOP-UP",
+          tagSub: "SUBSCRIPTION",
+          tagBill: "BILL PAY",
+          buyUsdt: "Buy USDT",
+          payStarlink: "Pay Starlink",
+          seeDetail: "See details →",
+          selectedPrefix: "Selected service:",
+          plansLabel: "Tap the Starlink plan you want:",
+          lblUsdt: "Amount (USD / USDT)",
+          lblMethod: "Payment method",
+          rateLbl: "Exchange rate",
+          feeLbl: "Service fee",
+          totalLbl: "Total to pay (HTG)",
+          eta: "Estimated delivery: 10–30 minutes after payment on +509 3215-0976.",
+          confirmOrder: "Confirm request",
+          pillHow: "HOW IT WORKS",
+          stepsTitle: "3 simple steps",
+          step1T: "Tap a service photo",
+          step1D: "Meru, Binance, Netflix, Buy USDT or Pay Starlink. Just tap your Starlink plan.",
+          step2T: "Pay via Natcash or Moncash",
+          step2D: "Send the HTG total to +509 3215-0976 and enter your service details.",
+          step3T: "Fast delivery",
+          step3D: "Completed in 10–30 minutes once payment is verified.",
+          adminHead: "Admin Access",
+          lblPin: "PIN code",
+          unlockBtn: "Unlock admin panel",
+          lblRateEdit: "New rate (HTG per 1 USDT)",
+          saveRate: "Save rate",
+          pinErr: "Incorrect PIN.",
+          pinOk: "Admin panel unlocked.",
+          rateSaved: "Exchange rate updated.",
+          orderSaved: "{service}{planTxt} ({info1}) — Total: {total} HTG via {method} (+509 3215-0976)."
+        },
+        es: {
+          talk: "Habla con nosotros",
+          fast: "Listo en minutos",
+          paybadge: "Pago Natcash Agente",
+          noacc: "Sin crear cuenta",
+          pillServices: "SERVICIOS",
+          chooseTitle: "Toca la foto del servicio para entrar.",
+          tagTopup: "RECARGA",
+          tagSub: "SUSCRIPCIÓN",
+          tagBill: "FACTURA",
+          buyUsdt: "Comprar USDT",
+          payStarlink: "Pagar Starlink",
+          seeDetail: "Ver detalles →",
+          selectedPrefix: "Servicio elegido:",
+          plansLabel: "Toca el plan Starlink que deseas:",
+          lblUsdt: "Monto (USD / USDT)",
+          lblMethod: "Método de pago",
+          rateLbl: "Tasa de cambio",
+          feeLbl: "Comisión de servicio",
+          totalLbl: "Total a pagar (HTG)",
+          eta: "Entrega estimada: 10–30 minutos tras pagar al +509 3215-0976.",
+          confirmOrder: "Confirmar solicitud",
+          pillHow: "CÓMO FUNCIONA",
+          stepsTitle: "3 pasos sencillos",
+          step1T: "Toca la foto del servicio",
+          step1D: "Meru, Binance, Netflix, Comprar USDT o Pagar Starlink. Solo toca tu plan Starlink.",
+          step2T: "Paga por Natcash o Moncash",
+          step2D: "Envía el total en HTG al +509 3215-0976 e indica los datos solicitados.",
+          step3T: "Entrega rápida",
+          step3D: "Procesado en 10–30 minutos al confirmar el pago.",
+          adminHead: "Acceso Administrador",
+          lblPin: "Código PIN",
+          unlockBtn: "Abrir panel admin",
+          lblRateEdit: "Nueva tasa (HTG por 1 USDT)",
+          saveRate: "Guardar tasa",
+          pinErr: "PIN incorrecto.",
+          pinOk: "Panel admin abierto.",
+          rateSaved: "Tasa actualizada.",
+          orderSaved: "{service}{planTxt} ({info1}) — Total: {total} HTG por {method} (+509 3215-0976)."
+        }
+      };
 
-      return { amount: raw, fee, totalUsd, totalHtg, rate: currentRate };
-    }
+      const ADMIN_PIN = "1698";
+      let lang = "ht";
+      let rate = 145;
+      let selectedService = "Meru";
+      let selectedPlan = "Residential 100 Mbps";
+      let orderLogs = [];
 
-    function applyLanguage(lang) {
-      currentLang = I18N[lang] ? lang : 'ht';
-      localStorage.setItem(STORAGE_KEYS.lang, currentLang);
-      document.documentElement.lang = currentLang;
+      const usdtAmount = document.getElementById("usdtAmount");
+      const payMethod = document.getElementById("payMethod");
+      const primaryField = document.getElementById("primaryField");
+      const secondaryField = document.getElementById("secondaryField");
+      const rateDisplay = document.getElementById("rateDisplay");
+      const feeDisplay = document.getElementById("feeDisplay");
+      const totalDisplay = document.getElementById("totalDisplay");
+      const selectedServiceTitle = document.getElementById("selectedServiceTitle");
+      const serviceReqHint = document.getElementById("serviceReqHint");
+      const starlinkPlansBox = document.getElementById("starlinkPlansBox");
+      const orderMsg = document.getElementById("orderMsg");
 
-      const t = I18N[currentLang];
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        const active = btn.dataset.lang === currentLang;
-        btn.classList.toggle('bg-emerald-500', active);
-        btn.classList.toggle('text-navy-900', active);
-        btn.classList.toggle('text-slate-300', !active);
-      });
+      function calcFee(u) {
+        if (!u || u <= 0) return 0;
+        if (selectedService === "Peye Starlink") {
+          return Math.round(STARLINK_FEE_USD * rate);
+        }
+        if (u < 20) return 250;
+        if (u < 100) return Math.round(u * rate * 0.03);
+        return Math.round(u * rate * 0.02);
+      }
 
-      const htmlKeys = ['heroSubtitle', 'deliveryNoticeText', 'faqA1', 'faqA2', 'faqA3'];
-      Object.keys(t).forEach(key => {
-        const el = document.getElementById(key);
-        if (!el) return;
-        if (htmlKeys.includes(key)) {
-          el.innerHTML = t[key];
+      function refreshCalc() {
+        const val = parseFloat(usdtAmount.value);
+        const u = isNaN(val) || val < 0 ? 0 : val;
+        const fee = calcFee(u);
+        const total = Math.round(u * rate + fee);
+
+        rateDisplay.textContent = "1 USDT = " + rate + " HTG";
+        feeDisplay.textContent =
+          selectedService === "Peye Starlink"
+            ? fee.toLocaleString() + " HTG ($" + STARLINK_FEE_USD + " USD)"
+            : fee.toLocaleString() + " HTG";
+        totalDisplay.textContent = total.toLocaleString() + " HTG";
+        return { u, fee, total };
+      }
+
+      function applyServiceFields() {
+        const svcCfg = serviceRequirements[selectedService] || serviceRequirements.Meru;
+        const f = svcCfg[lang] || svcCfg.ht;
+        selectedServiceTitle.textContent = selectedService;
+        serviceReqHint.textContent = f.hint;
+        document.getElementById("t-lbl-primary").textContent = f.pLbl;
+        primaryField.placeholder = f.pPh;
+        document.getElementById("t-lbl-secondary").textContent = f.sLbl;
+        secondaryField.placeholder = f.sPh;
+
+        if (selectedService === "Peye Starlink") {
+          starlinkPlansBox.classList.add("active");
+          const activePlanBtn = document.querySelector(".plan-btn.active");
+          if (activePlanBtn) {
+            selectedPlan = activePlanBtn.getAttribute("data-plan");
+            usdtAmount.value = activePlanBtn.getAttribute("data-usd");
+          }
         } else {
-          el.textContent = t[key];
+          starlinkPlansBox.classList.remove("active");
+        }
+      }
+
+      function selectServiceByName(svcName) {
+        if (!svcName) return;
+        selectedService = svcName;
+        document.querySelectorAll(".service-card").forEach((c) => {
+          c.classList.toggle("selected", c.getAttribute("data-service") === svcName);
+        });
+        applyServiceFields();
+        refreshCalc();
+        document.getElementById("orderBox").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function setLang(newLang) {
+        lang = i18n[newLang] ? newLang : "ht";
+        const d = i18n[lang];
+        document.documentElement.lang = lang;
+
+        document.getElementById("t-talk").textContent = d.talk;
+        document.getElementById("t-fast").textContent = d.fast;
+        document.getElementById("t-paybadge").textContent = d.paybadge;
+        document.getElementById("t-noacc").textContent = d.noacc;
+        document.getElementById("t-pill-services").textContent = d.pillServices;
+        document.getElementById("t-choose-title").textContent = d.chooseTitle;
+        document.querySelectorAll(".t-tag-topup").forEach((el) => (el.textContent = d.tagTopup));
+        document.querySelectorAll(".t-tag-sub").forEach((el) => (el.textContent = d.tagSub));
+        document.getElementById("t-tag-bill").textContent = d.tagBill;
+        document.getElementById("t-buy-usdt").textContent = d.buyUsdt;
+        document.getElementById("t-pay-starlink").textContent = d.payStarlink;
+        document.querySelectorAll(".t-see-detail").forEach((el) => (el.textContent = d.seeDetail));
+        document.getElementById("t-selected-prefix").textContent = d.selectedPrefix;
+        document.getElementById("t-plans-label").textContent = d.plansLabel;
+        document.getElementById("t-lbl-usdt").textContent = d.lblUsdt;
+        document.getElementById("t-lbl-method").textContent = d.lblMethod;
+        document.getElementById("t-rate-lbl").textContent = d.rateLbl;
+        document.getElementById("t-fee-lbl").textContent = d.feeLbl;
+        document.getElementById("t-total-lbl").textContent = d.totalLbl;
+        document.getElementById("t-eta").textContent = d.eta;
+        document.getElementById("confirmOrderBtn").textContent = d.confirmOrder;
+        document.getElementById("t-pill-how").textContent = d.pillHow;
+        document.getElementById("t-steps-title").textContent = d.stepsTitle;
+        document.getElementById("t-step1-t").textContent = d.step1T;
+        document.getElementById("t-step1-d").textContent = d.step1D;
+        document.getElementById("t-step2-t").textContent = d.step2T;
+        document.getElementById("t-step2-d").textContent = d.step2D;
+        document.getElementById("t-step3-t").textContent = d.step3T;
+        document.getElementById("t-step3-d").textContent = d.step3D;
+        document.getElementById("t-admin-head").textContent = d.adminHead;
+        document.getElementById("t-lbl-pin").textContent = d.lblPin;
+        document.getElementById("adminUnlockBtn").textContent = d.unlockBtn;
+        document.getElementById("t-lbl-rate-edit").textContent = d.lblRateEdit;
+        document.getElementById("saveRateBtn").textContent = d.saveRate;
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+
+        applyServiceFields();
+        refreshCalc();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          setLang(this.getAttribute("data-lang"));
+        });
+      });
+
+      document.querySelectorAll(".service-photo-btn").forEach((btn) => {
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          selectServiceByName(this.getAttribute("data-service"));
+        });
+      });
+
+      document.querySelectorAll(".service-card").forEach((card) => {
+        card.addEventListener("click", function () {
+          selectServiceByName(this.getAttribute("data-service"));
+        });
+      });
+
+      document.querySelectorAll(".plan-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".plan-btn").forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          selectedPlan = this.getAttribute("data-plan");
+          usdtAmount.value = this.getAttribute("data-usd");
+          refreshCalc();
+        });
+      });
+
+      usdtAmount.addEventListener("input", refreshCalc);
+
+      document.getElementById("confirmOrderBtn").addEventListener("click", function () {
+        const d = i18n[lang];
+        const info = refreshCalc();
+        const method = payMethod.value;
+        const info1 = primaryField.value.trim() || "N/A";
+        const info2 = secondaryField.value.trim() || "N/A";
+        const totalStr = info.total.toLocaleString();
+        const planTxt = selectedService === "Peye Starlink" ? " [" + selectedPlan + "]" : "";
+
+        orderMsg.textContent = d.orderSaved
+          .replace("{service}", selectedService)
+          .replace("{planTxt}", planTxt)
+          .replace("{info1}", info1)
+          .replace("{total}", totalStr)
+          .replace("{method}", method);
+
+        orderLogs.unshift(
+          selectedService +
+            planTxt +
+            " · $" +
+            info.u +
+            " (" +
+            totalStr +
+            " HTG) · " +
+            method +
+            " · " +
+            info1 +
+            " / " +
+            info2
+        );
+        document.getElementById("adminLogs").innerHTML = orderLogs
+          .map((item) => '<div class="log-entry">' + item + "</div>")
+          .join("");
+      });
+
+      document.getElementById("adminUnlockBtn").addEventListener("click", function () {
+        const d = i18n[lang];
+        const pin = document.getElementById("adminPin").value.trim();
+        const drawer = document.getElementById("adminDrawer");
+        const status = document.getElementById("adminStatus");
+
+        if (pin === ADMIN_PIN) {
+          drawer.classList.add("open");
+          status.textContent = d.pinOk;
+          document.getElementById("rateInput").value = rate;
+        } else {
+          drawer.classList.remove("open");
+          status.textContent = d.pinErr;
         }
       });
 
-      document.querySelectorAll('.copy-btn').forEach(btn => {
-        if (!btn.dataset.copied) {
-          btn.textContent = t.copyText;
+      document.getElementById("saveRateBtn").addEventListener("click", function () {
+        const d = i18n[lang];
+        const nextRate = parseFloat(document.getElementById("rateInput").value);
+        if (!isNaN(nextRate) && nextRate > 0) {
+          rate = nextRate;
+          refreshCalc();
+          document.getElementById("adminStatus").textContent = d.rateSaved;
         }
       });
 
-      updateCalculator();
-    }
-
-    // Payment Tabs
-    const tabNatcash = document.getElementById('tabNatcash');
-    const tabMoncash = document.getElementById('tabMoncash');
-    const natcashBox = document.getElementById('natcashBox');
-    const moncashBox = document.getElementById('moncashBox');
-
-    tabNatcash.addEventListener('click', () => {
-      paymentMethod = 'Natcash';
-      tabNatcash.className = 'py-2 px-3 rounded-lg text-sm font-bold transition bg-amber-500 text-navy-900';
-      tabMoncash.className = 'py-2 px-3 rounded-lg text-sm font-bold transition text-slate-300 hover:text-white';
-      natcashBox.classList.remove('hidden');
-      moncashBox.classList.add('hidden');
-    });
-
-    tabMoncash.addEventListener('click', () => {
-      paymentMethod = 'Moncash';
-      tabMoncash.className = 'py-2 px-3 rounded-lg text-sm font-bold transition bg-rose-500 text-white';
-      tabNatcash.className = 'py-2 px-3 rounded-lg text-sm font-bold transition text-slate-300 hover:text-white';
-      moncashBox.classList.remove('hidden');
-      natcashBox.classList.add('hidden');
-    });
-
-    // Copy buttons
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const num = btn.dataset.copy;
-        try {
-          await navigator.clipboard.writeText(num);
-        } catch (_) {
-          const tmp = document.createElement('input');
-          tmp.value = num;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          document.body.removeChild(tmp);
-        }
-        const t = I18N[currentLang] || I18N.ht;
-        btn.dataset.copied = '1';
-        btn.textContent = t.copiedText;
-        setTimeout(() => {
-          delete btn.dataset.copied;
-          btn.textContent = t.copyText;
-        }, 1500);
-      });
-    });
-
-    // Order Submission & Receipt
-    const receiptModal = document.getElementById('receiptModal');
-    const receiptBody = document.getElementById('receiptBody');
-    const whatsappSendLink = document.getElementById('whatsappSendLink');
-
-    document.getElementById('orderForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const calc = updateCalculator();
-      if (!calc) return;
-
-      const fullName = document.getElementById('fullName').value.trim();
-      const meruAccount = document.getElementById('meruAccount').value.trim();
-      const senderPhone = document.getElementById('senderPhone').value.trim();
-      const txId = document.getElementById('txId').value.trim() || 'N/A';
-      const orderId = 'MDAR-' + Date.now().toString().slice(-6);
-
-      const summary = [
-        `Kòmand / Order: ${orderId}`,
-        `Kliyan / Client: ${fullName}`,
-        `Kont Meru: ${meruAccount}`,
-        `Montan / Amount: $${calc.amount.toFixed(2)} USD`,
-        `Frè / Fee: $${calc.fee.toFixed(2)} USD`,
-        `To / Rate: 1 USD = ${calc.rate} HTG`,
-        `Total HTG: ${calc.totalHtg.toLocaleString('en-US')} HTG`,
-        `Metòd / Method: ${paymentMethod} (Mehdi ARILUS)`,
-        `Nimewo expeditor: ${senderPhone}`,
-        `ID Tranzaksyon: ${txId}`,
-        `Livrezon: 10 a 30 minit`
-      ].join('
-');
-
-      latestReceiptText = summary;
-      receiptBody.textContent = summary;
-      whatsappSendLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
-      receiptModal.classList.remove('hidden');
-
-      const existing = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || '[]');
-      existing.unshift({ orderId, fullName, meruAccount, totalHtg: calc.totalHtg, paymentMethod, date: new Date().toLocaleString() });
-      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(existing.slice(0, 30)));
-    });
-
-    document.getElementById('closeReceiptBtn').addEventListener('click', () => receiptModal.classList.add('hidden'));
-    document.getElementById('doneReceiptBtn').addEventListener('click', () => receiptModal.classList.add('hidden'));
-
-    // Admin Modal
-    const adminModal = document.getElementById('adminModal');
-    const adminPinBox = document.getElementById('adminPinBox');
-    const adminPanelBox = document.getElementById('adminPanelBox');
-    const adminPinInput = document.getElementById('adminPinInput');
-    const adminPinError = document.getElementById('adminPinError');
-    const adminRateInput = document.getElementById('adminRateInput');
-    const adminOrdersList = document.getElementById('adminOrdersList');
-
-    function renderAdminOrders() {
-      const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || '[]');
-      if (!orders.length) {
-        adminOrdersList.innerHTML = '<p class="text-slate-500">Okenn kòmand anrejistre poko.</p>';
-        return;
-      }
-      adminOrdersList.innerHTML = orders.map(o =>
-        `<div class="border-b border-slate-800 pb-1.5 last:border-none">
-          <span class="font-bold text-white">${o.orderId}</span> • ${o.fullName} — <span class="text-emerald-400 font-semibold">${Number(o.totalHtg).toLocaleString('en-US')} HTG</span> (${o.paymentMethod})
-        </div>`
-      ).join('');
-    }
-
-    document.getElementById('openAdminBtn').addEventListener('click', () => {
-      adminPinInput.value = '';
-      adminPinError.classList.add('hidden');
-      adminPinBox.classList.remove('hidden');
-      adminPanelBox.classList.add('hidden');
-      adminModal.classList.remove('hidden');
-    });
-
-    document.getElementById('closeAdminBtn').addEventListener('click', () => adminModal.classList.add('hidden'));
-
-    document.getElementById('unlockAdminBtn').addEventListener('click', () => {
-      if (adminPinInput.value.trim() === ADMIN_PIN) {
-        adminPinError.classList.add('hidden');
-        adminPinBox.classList.add('hidden');
-        adminPanelBox.classList.remove('hidden');
-        adminRateInput.value = currentRate;
-        renderAdminOrders();
-      } else {
-        adminPinError.classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('saveRateBtn').addEventListener('click', () => {
-      const nextRate = parseFloat(adminRateInput.value);
-      if (!isNaN(nextRate) && nextRate > 0) {
-        currentRate = nextRate;
-        localStorage.setItem(STORAGE_KEYS.rate, String(currentRate));
-        updateCalculator();
-        adminModal.classList.add('hidden');
-      }
-    });
-
-    document.getElementById('clearOrdersBtn').addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEYS.orders);
-      renderAdminOrders();
-    });
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
-    });
-
-    usdInput.addEventListener('input', updateCalculator);
-    document.getElementById('yearSpan').textContent = new Date().getFullYear();
-
-    applyLanguage(currentLang);
+      setLang("ht");
+    })();
   </script>
 </body>
 </html>
