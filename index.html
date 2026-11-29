@@ -657,7 +657,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 860px; max-height: 90vh; overflow-y: auto;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -1067,46 +1067,7 @@
       </section>
     </div>
   
-    <!-- ESPAS ISTORIK TRANZAKSYON YO -->
-    <section class="panel" id="transactions-history-panel">
-      <div class="panel-header">
-        <div>
-          <span class="hero-tag" style="margin-bottom:6px; color:#fbbf24; background:rgba(245,158,11,0.14); border-color:rgba(251,191,36,0.35);" id="history-badge">ISTORIK TRANZAKSYON</span>
-          <h2 id="history-heading">Tout Tranzaksyon ki Soumèt Yo</h2>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-ghost btn-sm" onclick="exportTransactionsCSV()" id="btn-export-csv">Ekspòte CSV</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="clearTransactionsHistory()" id="btn-clear-history">Efase Lis la</button>
-        </div>
-      </div>
 
-      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;" id="history-desc">
-        Isit la ou ka wè tout tranzaksyon (RECHAJ / sèvis ak vann dola / USDT) ki fèt sou aparèy sa a avèk dat, montan, total, metòd peman ak estati.
-      </p>
-
-      <div style="overflow-x:auto;">
-        <table id="transactions-table" style="width:100%; border-collapse:collapse; font-size:0.88rem; min-width:720px;">
-          <thead>
-            <tr style="border-bottom:1px solid var(--border); text-align:left; color:#e2e8f0;">
-              <th style="padding:10px 8px;" id="th-date">Dat / Lè</th>
-              <th style="padding:10px 8px;" id="th-type">Kalite</th>
-              <th style="padding:10px 8px;" id="th-service">Sèvis / Rezo</th>
-              <th style="padding:10px 8px;" id="th-amount">Montan USD</th>
-              <th style="padding:10px 8px;" id="th-total">Total / Resevwa</th>
-              <th style="padding:10px 8px;" id="th-details">Detay Kont / Prèv</th>
-              <th style="padding:10px 8px;" id="th-action">Aksyon</th>
-            </tr>
-          </thead>
-          <tbody id="transactions-tbody">
-            <tr>
-              <td colspan="7" style="padding:18px; text-align:center; color:var(--text-muted);" id="empty-history-row">
-                Poko gen okenn tranzaksyon anrejistre nan lis la.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
 
   </main>
 
@@ -1165,6 +1126,39 @@
           <button type="button" class="btn btn-ghost" onclick="resetDefaultSettings()" id="btn-reset-cfg">Réinitialiser</button>
         </div>
         <div id="admin-save-msg" class="status-msg"></div>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:20px 0;" />
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h4 style="font-size:1rem; font-weight:800; color:#fbbf24;">Istorik Tranzaksyon (Prive — Admin Sèlman)</h4>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="exportTransactionsCSV()">Ekspòte CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="clearTransactionsHistory()">Efase Lis la</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table id="transactions-table" style="width:100%; border-collapse:collapse; font-size:0.84rem; min-width:680px;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border); text-align:left; color:#e2e8f0;">
+                <th style="padding:8px 6px;">Dat / Lè</th>
+                <th style="padding:8px 6px;">Kalite</th>
+                <th style="padding:8px 6px;">Sèvis / Rezo</th>
+                <th style="padding:8px 6px;">Montan USD</th>
+                <th style="padding:8px 6px;">Total</th>
+                <th style="padding:8px 6px;">Detay Kont / Prèv</th>
+                <th style="padding:8px 6px;">Aksyon</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-tbody">
+              <tr>
+                <td colspan="7" style="padding:14px; text-align:center; color:var(--text-muted);">
+                  Poko gen okenn tranzaksyon anrejistre.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -1739,6 +1733,7 @@
         document.getElementById("cfg-buy-rate").value = config.buyRate;
         document.getElementById("cfg-netflix-fee").value = config.netflixFee;
         document.getElementById("cfg-starlink-fee").value = config.starlinkFee;
+        renderTransactionsTable();
       } else {
         errEl.className = "status-msg status-err";
         errEl.textContent = I18N[currentLang].pinErr;
@@ -1770,6 +1765,7 @@
       document.getElementById("cfg-buy-rate").value = config.buyRate;
       document.getElementById("cfg-netflix-fee").value = config.netflixFee;
       document.getElementById("cfg-starlink-fee").value = config.starlinkFee;
+        renderTransactionsTable();
       refreshRateDisplays();
       recalculateBuy();
       recalculateSell();
